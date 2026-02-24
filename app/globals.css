@@ -2,7 +2,18 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a; /* text default (slate-900) */
+
+  /* UI theme variables */
+  --ui-bg: #f8fafc; /* page background */
+  --ui-surface: #ffffff; /* cards */
+  --ui-text: #0f172a; /* primary text */
+  --ui-muted: #6b7280; /* muted text (slate-500) */
+  --ui-heading: #0b1220; /* headings slightly darker */
+  --ui-accent: #f59e0b; /* amber */
+  --ui-accent-contrast: #07111a; /* text on accent */
+  --ui-success: #059669; /* emerald */
+  --ui-danger: #dc2626; /* rose */
 }
 
 @theme inline {
@@ -20,7 +31,53 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--ui-bg);
+  color: var(--ui-text);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Theme utility classes (prefer using these instead of raw Tailwind colors) */
+.ui-text { color: var(--ui-text) !important; }
+.ui-muted { color: var(--ui-muted) !important; }
+.ui-heading { color: var(--ui-heading) !important; }
+.ui-accent { color: var(--ui-accent) !important; }
+
+.btn-primary { background: var(--ui-accent); color: var(--ui-accent-contrast); padding: .5rem .75rem; border-radius: .5rem; font-weight:700 }
+.btn-danger { background: var(--ui-danger); color: white; padding: .45rem .7rem; border-radius: .5rem; font-weight:700 }
+.btn-ghost { background: transparent; color: var(--ui-text); border: 1px solid transparent; padding: .35rem .6rem; border-radius: .5rem }
+
+/* Table contrast adjustments */
+table thead th { color: var(--ui-muted) !important; }
+table tbody td { color: var(--ui-text) !important; }
+
+/* Ensure links and small text are readable */
+a { color: var(--ui-accent); }
+p, label, span, div { color: var(--ui-text); }
+
+/* Splash animations */
+@keyframes fadeZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1.03) translateY(0);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.98) translateY(-6px);
+  }
+}
+
+.animate-splash {
+  animation: fadeZoom 2.5s cubic-bezier(.4,0,.2,1) forwards;
+}
+
+.animate-fade-loop {
+  animation: fadeZoom 2.5s cubic-bezier(.4,0,.2,1) infinite;
 }
