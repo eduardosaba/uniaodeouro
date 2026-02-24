@@ -76,8 +76,8 @@ export default function RelatoriosPage() {
               <h4 className="text-amber-500 font-black uppercase tracking-[0.3em] text-[14px] mb-8 relative z-10">Consolidado da Junina União de Ouro</h4>
               <div className="space-y-8 relative z-10">
                 <div>
-                  <p className="text-slate-100 text-xs font-bold uppercase mb-1">Volume Bruto Movimentado</p>
-                  <h5 className="text-4xl font-white tracking-tighter">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(metricas.entradas + metricas.saidas)}</h5>
+                  <p className="text-slate-400 text-xs font-bold uppercase mb-1">Volume Bruto Movimentado</p>
+                  <h5 className="text-4xl font-black tracking-tighter">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(metricas.entradas + metricas.saidas)}</h5>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
